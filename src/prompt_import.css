@@ -1,0 +1,423 @@
+/* Prompt Import - Floating Button & Panel Styles */
+
+/* ==================== 浮动按钮 ==================== */
+#prompt-clip-floating-btn {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+  cursor: pointer;
+  z-index: 2147483646; /* 仅次于面板 */
+  opacity: 0.6;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+#prompt-clip-floating-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.5);
+}
+
+#prompt-clip-floating-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#prompt-clip-floating-btn img {
+  width: 12px;
+  height: 12px;
+  filter: brightness(0) invert(1); /* 白色图标 */
+}
+
+/* ==================== 选择面板 ==================== */
+#prompt-clip-panel {
+  position: fixed;
+  width: 360px;
+  max-height: 480px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12),
+              0 0 0 1px rgba(0, 0, 0, 0.05);
+  z-index: 2147483647; /* 最高层级 */
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  animation: slideIn 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#prompt-clip-panel.show {
+  display: flex;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 面板头部 */
+.prompt-panel-header {
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.prompt-panel-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.prompt-panel-title svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 搜索框 */
+.prompt-search-box {
+  position: relative;
+}
+
+.prompt-search-input {
+  width: 100%;
+  padding: 8px 12px 8px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 13px;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.prompt-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.prompt-search-input:focus {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.prompt-search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 提示列表 */
+.prompt-list-container {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 320px;
+}
+
+.prompt-list-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.prompt-list-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.prompt-list-container::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+.prompt-list-container::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+.prompt-list-item {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f3f4f6;
+  cursor: pointer;
+  transition: background 0.15s;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.prompt-list-item:hover {
+  background: #f9fafb;
+}
+
+.prompt-list-item.selected {
+  background: #ede9fe;
+  border-left: 3px solid #8b5cf6;
+}
+
+.prompt-item-checkbox {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: #8b5cf6;
+}
+
+.prompt-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.prompt-item-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #111827;
+  margin: 0 0 4px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prompt-item-preview {
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.prompt-item-meta {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.prompt-item-tag {
+  font-size: 10px;
+  padding: 2px 6px;
+  background: #ddd6fe;
+  color: #6b21a8;
+  border-radius: 3px;
+  font-weight: 500;
+}
+
+/* 空状态 */
+.prompt-empty-state {
+  padding: 40px 20px;
+  text-align: center;
+  color: #9ca3af;
+}
+
+.prompt-empty-state svg {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  opacity: 0.3;
+}
+
+.prompt-empty-state p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* 底部操作栏 */
+.prompt-panel-footer {
+  padding: 12px 16px;
+  border-top: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.prompt-mode-selector {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.prompt-mode-radio {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+
+.prompt-mode-radio:hover {
+  background: #f3f4f6;
+}
+
+.prompt-mode-radio input[type="radio"] {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: #8b5cf6;
+}
+
+.prompt-mode-radio label {
+  cursor: pointer;
+  color: #374151;
+  font-weight: 500;
+}
+
+.prompt-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.prompt-btn {
+  flex: 1;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  outline: none;
+}
+
+.prompt-btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.prompt-btn-primary:hover {
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+  transform: translateY(-1px);
+}
+
+.prompt-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.prompt-btn-secondary {
+  background: white;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+}
+
+.prompt-btn-secondary:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+/* Toast 通知 */
+#prompt-clip-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 12px 20px;
+  background: #111827;
+  color: white;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  z-index: 2147483647;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#prompt-clip-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#prompt-clip-toast.success {
+  background: #10b981;
+}
+
+#prompt-clip-toast.error {
+  background: #ef4444;
+}
+
+/* 深色主题适配 */
+@media (prefers-color-scheme: dark) {
+  #prompt-clip-panel {
+    background: #1f2937;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+
+  .prompt-panel-header {
+    border-bottom-color: #374151;
+  }
+
+  .prompt-list-item {
+    border-bottom-color: #374151;
+  }
+
+  .prompt-list-item:hover {
+    background: #374151;
+  }
+
+  .prompt-list-item.selected {
+    background: #312e81;
+  }
+
+  .prompt-item-title {
+    color: #f9fafb;
+  }
+
+  .prompt-item-preview {
+    color: #d1d5db;
+  }
+
+  .prompt-panel-footer {
+    background: #111827;
+    border-top-color: #374151;
+  }
+
+  .prompt-btn-secondary {
+    background: #374151;
+    color: #f9fafb;
+    border-color: #4b5563;
+  }
+
+  .prompt-btn-secondary:hover {
+    background: #4b5563;
+  }
+}
+
+/* 目标输入框高亮效果 */
+.prompt-clip-target-highlight {
+  animation: highlightPulse 0.6s ease-in-out;
+}
+
+@keyframes highlightPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.3);
+  }
+}

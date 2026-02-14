@@ -1,0 +1,235 @@
+/* popup.css */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --card-bg: #f2f2f7;
+  --card-hover: #e5e5ea;
+  --secondary-text: #8e8e93;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #000000;
+    --text-color: #ffffff;
+    --card-bg: #1c1c1e;
+    --card-hover: #2c2c2e;
+    --secondary-text: #8e8e93;
+  }
+}
+
+body {
+  width: 320px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  height: 520px;
+  /* Slightly taller to accommodate header */
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.action-section {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.toggle-container,
+.action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card-bg);
+  padding: 10px 16px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  min-height: 48px;
+  box-sizing: border-box;
+}
+
+.toggle-label,
+.action-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.popup-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #1d9bf0, #7c4dff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Toggle Switch Styling */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #000000;
+  transition: .4s;
+  border: 1px solid #000000;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 2.5px;
+  background-color: white;
+  transition: .4s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input:checked+.slider {
+  background: #ffffff;
+  border-color: #cfd9de;
+}
+
+input:focus+.slider {
+  box-shadow: 0 0 1px #cfd9de;
+}
+
+input:checked+.slider:before {
+  transform: translateX(20px);
+  background-color: #000000;
+}
+
+.slider.round {
+  border-radius: 24px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+#openDashboard {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #1d9bf0, #7c4dff);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 15px;
+  margin-bottom: 20px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.btn-clip {
+  padding: 6px 16px;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #cfd9de;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.btn-clip:hover {
+  background: #f7f9f9;
+  transform: translateY(-1px);
+}
+
+#openDashboard:hover {
+  opacity: 0.9;
+}
+
+.prompt-list {
+  flex: 1;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+/* Scrollbar styling */
+.prompt-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.prompt-list::-webkit-scrollbar-track {
+  background: #111;
+}
+
+.prompt-list::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+
+.mini-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 12px;
+  display: flex;
+  gap: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.mini-card:hover {
+  background: var(--card-hover);
+}
+
+.mini-card img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.mini-card-content {
+  flex: 1;
+  overflow: hidden;
+}
+
+.mini-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-card-date {
+  font-size: 12px;
+  color: var(--secondary-text);
+}

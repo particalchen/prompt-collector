@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Clip - Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Prompt Clip</h1>
+            <div class="header-actions">
+                <input type="text" id="searchInput" placeholder="Search Prompt ">
+                <button id="themeToggle" class="btn-icon" title="切换主题">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:none;">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button id="exportXML" class="btn-icon" title="Export XML">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" style="width:20px;height:20px;">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                </button>
+                <button id="showSettings" class="btn-icon" title="Feishu Sync Settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" style="width:20px;height:20px;">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                        </path>
+                    </svg>
+                </button>
+                <button id="syncAll" class="btn-icon" title="Sync All to Feishu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" style="width:20px;height:20px;">
+                        <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main id="promptGrid" class="grid-container">
+            <!-- Cards will be injected here -->
+        </main>
+
+        <footer>
+            <p>Created by TDSPACE AI</p>
+        </footer>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="modal" class="modal">
+        <button id="modalPrev" class="nav-btn prev-btn">❮</button>
+        <button id="modalNext" class="nav-btn next-btn">❯</button>
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <h2 id="modalName" contenteditable="true" title="点击编辑标题">Name</h2>
+                <div id="modalId" class="modal-id"></div>
+                <div id="modalTags" class="modal-tags"></div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-left">
+                    <div class="slider-container">
+                        <div class="modal-media" id="modalMedia"></div>
+                        <button class="slider-nav-btn slider-prev" id="sliderPrev">❮</button>
+                        <button class="slider-nav-btn slider-next" id="sliderNext">❯</button>
+                    </div>
+                    <div class="slider-dots" id="sliderDots"></div>
+                    <div class="model-selection-area">
+                        <label>模型分类 (可多选):</label>
+                        <div id="modelPicker" class="model-picker"></div>
+                    </div>
+                </div>
+                <div class="modal-info">
+                    <textarea id="modalPrompt" class="prompt-textarea" placeholder="在此编辑 Prompt 内容..."></textarea>
+                    <div class="modal-actions">
+                        <button id="copyPrompt" class="btn-primary">一键复制 Prompt</button>
+                        <button id="saveEdit" class="btn-success">保存修改</button>
+                        <a id="sourceLink" href="#" target="_blank" class="btn-secondary">查看原帖</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content confirm-content">
+            <div class="confirm-body">
+                <div class="warning-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#f4212e" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                        </path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                </div>
+                <h2 id="confirmTitle">Are you sure?</h2>
+                <p id="confirmDesc">This action will permanently delete all your collected prompts. This cannot be
+                    undone.</p>
+            </div>
+            <div class="confirm-footer">
+                <button id="cancelDelete" class="btn-secondary">Cancel</button>
+                <button id="confirmDelete" class="btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="settingsModal" class="modal">
+        <div class="modal-content settings-content">
+            <span class="close" id="closeSettings">&times;</span>
+            <h2>Feishu Sync Settings</h2>
+            <p class="settings-desc">配置飞书自建应用凭据及多维表格信息。所有内容将实时同步至飞书。</p>
+
+            <div class="settings-form">
+                <div class="form-group">
+                    <label>App ID</label>
+                    <input type="text" id="feishuAppId" placeholder="cli_xxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>App Secret</label>
+                    <input type="password" id="feishuAppSecret" placeholder="xxxxxxxxxxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>Bitable Token (多维表格 Token)</label>
+                    <input type="text" id="feishuAppToken" placeholder="basxxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>Table ID (数据表 ID)</label>
+                    <input type="text" id="feishuTableId" placeholder="tblxxxxxxxx">
+                </div>
+
+                <div id="connectionStatus" class="connection-status"></div>
+
+                <div style="margin-top: 8px;">
+                    <button id="testConnection" class="btn-secondary"
+                        style="width: auto; padding: 6px 16px; font-size: 13px;">测试连接</button>
+                </div>
+
+                <div class="settings-actions" style="margin-top: 32px; display: flex; justify-content: center;">
+                    <button id="saveSettings" class="btn-primary" style="width: 200px;">保存配置</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sync Progress Modal -->
+    <div id="syncModal" class="modal">
+        <div class="modal-content confirm-content">
+            <div class="confirm-body">
+                <div id="syncIconContainer" class="warning-icon">
+                    <!-- Dynamic Icon Here -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" style="color:var(--primary-color)">
+                        <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2" />
+                    </svg>
+                </div>
+                <h2 id="syncTitle">Syncing...</h2>
+                <p id="syncDesc">Please wait while we sync your prompts to Feishu.</p>
+                <div id="syncProgress"
+                    style="display:none; width: 100%; height: 6px; background: var(--border-color); border-radius: 3px; overflow: hidden; margin-bottom: 20px;">
+                    <div id="syncProgressBar"
+                        style="width: 0%; height: 100%; background: var(--primary-color); transition: width 0.3s;">
+                    </div>
+                </div>
+            </div>
+            <div class="confirm-footer" id="syncFooter">
+                <button id="syncCancelBtn" class="btn-secondary">Cancel</button>
+                <button id="syncConfirmBtn" class="btn-primary">Start Sync</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

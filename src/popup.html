@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="popup-header">
+      <h2 class="popup-title">Prompt Clips</h2>
+    </div>
+
+    <!-- Twitter Specific -->
+    <div id="twitterActions" class="action-section" style="display: none;">
+      <div class="toggle-container">
+        <span class="toggle-label">在X中开启收集</span>
+        <label class="switch">
+          <input type="checkbox" id="injectionToggle" checked>
+          <span class="slider round"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Non-Twitter Pages -->
+    <div id="genericActions" class="action-section" style="display: none;">
+      <div class="action-row">
+        <span class="action-label">提取页面 Prompt</span>
+        <button id="collectPage" class="btn-clip">Clip</button>
+      </div>
+    </div>
+
+    <button id="openDashboard" class="btn-primary">Open Dashboard</button>
+    <div id="promptList" class="prompt-list">
+      <!-- Cards will be injected here -->
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+
+</html>
